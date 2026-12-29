@@ -20,7 +20,7 @@ Google and GitHub sign-in were left out on purpose.
 - Supabase Auth and Postgres
 - Secrets live in environment variables, not in the repository
 
-The live URL will be added after the app is deployed.
+Live URL: [https://vitalis-snowy.vercel.app](https://vitalis-snowy.vercel.app)
 
 ## Run locally
 
@@ -50,10 +50,10 @@ npm run lint
 npm run build
 ```
 
-In the Supabase dashboard, set the Auth Site URL to `http://localhost:3000` for local work, then to the Vercel URL after deploy. Add these redirect URLs:
+In the Supabase dashboard, set the Auth Site URL to `https://vitalis-snowy.vercel.app` for the hosted app, or `http://localhost:3000` for local work. Add these redirect URLs:
 
 - `http://localhost:3000/auth/callback`
-- `https://your-vercel-domain/auth/callback`
+- `https://vitalis-snowy.vercel.app/auth/callback`
 
 The migration auto-confirms new sign-ups so a first-time user can start immediately.
 
@@ -71,4 +71,4 @@ A second account, `paperlist.judge@mailinator.com` / `JudgePass123!`, can be use
 - Password reset emails use Supabase's built-in mailer, which is rate-limited.
 - Sharing only works with an email that already has an account.
 - New sign-ups are auto-confirmed in the database so a first-time user can start immediately. Hosted Supabase otherwise requires email confirmation.
-- The app is not deployed yet. Hosting setup comes after the repository is created.
+- Password-reset emails need the Supabase Auth Site URL and redirect URLs to include the Vercel domain. Login, lists, and item changes work on the live site without that.
